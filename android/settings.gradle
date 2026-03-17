@@ -1,6 +1,9 @@
 pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
 plugins { id("com.facebook.react.settings") }
-extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+def projectRoot = settings.rootDir.parentFile
+def npxScript = new File(projectRoot, "scripts/run-npx.sh")
+def autolinkCommand = npxScript.exists() ? [npxScript.absolutePath, "@react-native-community/cli", "config"] : ["npx", "@react-native-community/cli", "config"]
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand(autolinkCommand) }
 rootProject.name = 'WorkNotesApp'
 include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')
