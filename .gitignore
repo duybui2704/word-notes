@@ -33,6 +33,8 @@ local.properties
 .cxx/
 *.keystore
 !debug.keystore
+# Mật khẩu & đường dẫn ký release — không commit
+android/keystore.properties
 .kotlin/
 
 # node.js
